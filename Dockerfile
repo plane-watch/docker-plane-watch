@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM debian:bookworm@sha256:268fb24c39bca92d326dd83ea3abebe4a3f7751c804ffef23bb6d857dd343ff8 AS debian_base
+FROM debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 AS debian_base
 RUN rm -f /etc/apt/apt.conf.d/docker-clean
 
 
@@ -50,7 +50,7 @@ RUN --mount=type=cache,id=readsb-src-${TARGETARCH}${TARGETVARIANT},target=/src/r
     /usr/local/bin/viewadsb --help
 
 
-FROM golang:1.27-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS pw_feeder_builder
+FROM golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS pw_feeder_builder
 ARG PW_FEEDER_BRANCH
 ARG PW_FEEDER_REF=fac8bcc8959f3c53e29ce5ec8c80a87f458e63ed
 ARG PW_FEEDER_VERSION=v0.0.11
